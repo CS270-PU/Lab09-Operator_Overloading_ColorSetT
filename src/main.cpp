@@ -3,8 +3,22 @@
 // Author:       CS, Pacific University
 // Date:
 // Class:        CS 270
-// Assignment:
+// Assignment:   Lab 09
 // Purpose:      Driver to test ColorSet functions
+//
+// Instructions:
+// - Complete the assignment by implementing each TODO in ColorSet.cpp
+// - Work in order: TODO #1, TODO #2, ..., TODO #6
+// - After completing each TODO:
+//     1. Compile and run the program
+//     2. Verify the output matches expectations
+//     3. Commit your work
+// - Do NOT move ahead until the current test works correctly
+//
+// When finished:
+// - Tag your final version as: v1.0
+// - Create a release named: Lab 09 Complete
+// - Submit a PDF named: punetid.pdf on Moodle
 //******************************************************************************
 
 #include <iostream>
