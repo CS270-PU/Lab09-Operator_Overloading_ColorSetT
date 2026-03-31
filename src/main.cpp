@@ -1,22 +1,131 @@
 //******************************************************************************
-// File name:   main.cpp
-// Author:      CS, Pacific University
-// Date:        
-// Class:       
-// Assignment:  
-// Purpose:     Simple driver to execute SampleClass class
-// Hours:       
+// File name:    main.cpp
+// Author:       CS, Pacific University
+// Date:
+// Class:        CS 270
+// Assignment:
+// Purpose:      Driver to test ColorSet functions
 //******************************************************************************
 
 #include <iostream>
-#include "../include/SampleClass.h"
+#include <fstream>
+#include "Color.h"
+#include "ColorSet.h"
 
 int main () {
-  SampleClass cSampleClass;
+  const std::string FILE1 = "./data/colors1.txt";
+  const std::string FILE2 = "./data/colors2.txt";
 
-  std::cout << "Factorial of 1: " << cSampleClass.factorial (0) << std::endl;
+  std::ifstream cInfile1;
+  std::ifstream cInfile2;
 
-  std::cout << "Process Completed" << std::endl;
+  ColorSet cSet1;
+  ColorSet cSet2;
+  ColorSet cResult;
 
-  return EXIT_SUCCESS;
+  Color cRed ("red");
+  Color cBlue ("blue");
+  Color cPink ("pink");
+  Color cBlack ("black");
+
+  cInfile1.open (FILE1);
+  cInfile2.open (FILE2);
+
+  if (!cInfile1.is_open ()) {
+    std::cout << "Error opening " << FILE1 << std::endl;
+  }
+  else if (!cInfile2.is_open ()) {
+    std::cout << "Error opening " << FILE2 << std::endl;
+  }
+  else {
+    cSet1.read (cInfile1);
+    cSet2.read (cInfile2);
+
+    cInfile1.close ();
+    cInfile2.close ();
+
+    // --------------------------------------------------
+    // Test #1: isIn
+    // --------------------------------------------------
+    std::cout << "Test #1: isIn" << std::endl;
+    std::cout << "red in Set 1: "
+      << cSet1.isIn (cRed) << std::endl;
+    std::cout << "pink in Set 1: "
+      << cSet1.isIn (cPink) << std::endl;
+    std::cout << "black in Set 2: "
+      << cSet2.isIn (cBlack) << std::endl;
+    std::cout << "red in Set 2: "
+      << cSet2.isIn (cRed) << std::endl << std::endl;
+
+    std::cout << "Set 1 size: " << cSet1.getSize () << std::endl;
+    std::cout << "Set 2 size: " << cSet2.getSize () << std::endl << std::endl;
+    // --------------------------------------------------
+    // Test #2: write
+    // --------------------------------------------------
+    std::cout << "Test #2: write" << std::endl;
+    std::cout << "Set 1: ";
+    cSet1.write (std::cout);
+    std::cout << std::endl;
+    std::cout << "Set 2: ";
+    cSet2.write (std::cout);
+    std::cout << std::endl << std::endl;
+
+    // --------------------------------------------------
+    // Test #3: operator+ (Color)
+    // --------------------------------------------------
+    std::cout << "Test #3: operator+ (Color)" << std::endl;
+    cResult = cSet1 + cPink;
+    std::cout << "Set 1 + pink: ";
+    cResult.write (std::cout);
+    std::cout << std::endl;
+
+    cResult = cSet1 + cBlue;
+    std::cout << "Set 1 + blue: ";
+    cResult.write (std::cout);
+    std::cout << std::endl << std::endl;
+
+    // --------------------------------------------------
+    // Test #4: operator- (Color)
+    // --------------------------------------------------
+    std::cout << "Test #4: operator- (Color)" << std::endl;
+    cResult = cSet1 - cRed;
+    std::cout << "Set 1 - red: ";
+    cResult.write (std::cout);
+    std::cout << std::endl;
+
+    cResult = cSet1 - cBlue;
+    std::cout << "Set 1 - blue: ";
+    cResult.write (std::cout);
+    std::cout << std::endl;
+
+    cResult = cSet1 - cPink;
+    std::cout << "Set 1 - pink: ";
+    cResult.write (std::cout);
+    std::cout << std::endl << std::endl;
+
+    // --------------------------------------------------
+    // Test #5: operator+ (ColorSet)  Union
+    // --------------------------------------------------
+    std::cout << "Test #5: operator+ (ColorSet)  Union" << std::endl;
+    cResult = cSet1 + cSet2;
+    std::cout << "Set 1 union Set 2: ";
+    cResult.write (std::cout);
+    std::cout << std::endl;
+
+    cResult = cSet1 + cSet1;
+    std::cout << "Set 1 union Set 1: ";
+    cResult.write (std::cout);
+    std::cout << std::endl << std::endl;
+
+    // --------------------------------------------------
+    // Test #6: operator* (ColorSet)  Intersection
+    // --------------------------------------------------
+    std::cout << "Test #6: operator* (ColorSet)  Intersection" << std::endl;
+    cResult = cSet1 * cSet2;
+    std::cout << "Set 1 intersection Set 2: ";
+    cResult.write (std::cout);
+    std::cout << std::endl;
+  }
+
+  return 0;
 }
